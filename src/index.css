@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+@layer base {
+  .font-serif {
+    font-family: "Iowan Old Style", "Apple Garamond", Baskerville, "Times New Roman", Georgia, serif;
+  }
+  .font-mono {
+    font-family: "SFMono-Regular", ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+}
+
+/* Solana gradient utility */
+.solana-gradient-text {
+  background-image: linear-gradient(90deg, #9945FF, #14F195);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #9945FF66; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #9945FF; }
