@@ -12,7 +12,7 @@
  * webhook won't leave the bot stuck — just don't run both at once.
  */
 
-import { bot } from './telegramBot';
+import { bot } from './telegramBot.js';
 
 bot.start();
 console.log('notrug Telegram bot running locally (long polling). Press Ctrl+C to stop.');
