@@ -5,17 +5,14 @@
  *
  * Deployed URL will be: https://<your-vercel-domain>/api/telegram
  *
- * Requires two Vercel environment variables:
+ * Requires Vercel environment variables:
  *   TELEGRAM_BOT_TOKEN      - same token used in src/bot/telegramBot.ts
- *   TELEGRAM_WEBHOOK_SECRET - a random string you generate yourself, also
- *                             passed to Telegram's setWebhook call. Rejects
- *                             any request that doesn't carry this secret, so
- *                             a public URL can't be used to inject fake
- *                             "scan requests" into your bot.
+ *   TELEGRAM_WEBHOOK_SECRET - (Optional) a random string passed to Telegram's
+ *                             setWebhook call to secure the endpoint.
  */
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { bot } from '../src/bot/telegramBot';
+import { bot } from '../src/bot/telegramBot.js';
 
 // grammy needs bot.init() (fetches bot identity via getMe) before handleUpdate
 // will work. bot.start() normally does this for you, but we're not calling
@@ -34,8 +31,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return;
   }
 
+  // Only validate webhook secret if TELEGRAM_WEBHOOK_SECRET is explicitly set in Vercel env
   const secretHeader = req.headers['x-telegram-bot-api-secret-token'];
-  if (!process.env.TELEGRAM_WEBHOOK_SECRET || secretHeader !== process.env.TELEGRAM_WEBHOOK_SECRET) {
+  if (
+    process.env.TELEGRAM_WEBHOOK_SECRET &&
+    secretHeader !== process.env.TELEGRAM_WEBHOOK_SECRET
+  ) {
     res.status(401).send('Unauthorized');
     return;
   }
