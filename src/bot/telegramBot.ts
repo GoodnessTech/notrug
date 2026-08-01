@@ -21,8 +21,9 @@ if (!BOT_TOKEN) {
   throw new Error('Missing TELEGRAM_BOT_TOKEN in environment (.env file).');
 }
 
-// Fallback to local dev server if APP_URL environment variable isn't set
-const APP_URL = process.env.APP_URL || 'http://localhost:5173';
+// Defaults to the live app. Override with an APP_URL env var only if you need
+// a different target (e.g. pointing local bot testing at localhost instead).
+const APP_URL = (process.env.APP_URL || 'https://notrug-mu.vercel.app').replace(/\/+$/, '');
 
 const bot = new Bot(BOT_TOKEN);
 
