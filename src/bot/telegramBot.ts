@@ -14,7 +14,7 @@
 
 import 'dotenv/config';
 import { Bot, type Context } from 'grammy';
-import { scanToken, isValidSolanaAddress, type ScanResult, type VerdictType } from '../lib/solanaScanner';
+import { scanToken, isValidSolanaAddress, type ScanResult, type VerdictType } from '../lib/solanaScanner.js';
 
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 if (!BOT_TOKEN) {
